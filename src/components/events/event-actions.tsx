@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { Heart, Send } from "lucide-react";
 
 type Props = {
   eventId: string;
@@ -50,10 +51,20 @@ export function EventActions({ eventId, initialFavorite = false, initialGoing = 
 
   return (
     <div className="flex gap-2">
-      <button onClick={toggleGoing} disabled={loading !== null} className={`rounded-full px-3 py-2 text-xs ${going ? "bg-terracotta" : "bg-bg"}`}>
+      <button
+        onClick={toggleGoing}
+        disabled={loading !== null}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium ${going ? "bg-emerald-900 text-white" : "bg-stone-100 text-stone-700"}`}
+      >
+        <Send size={12} />
         {loading === "going" ? "..." : going ? "Вы идете" : "Иду"}
       </button>
-      <button onClick={toggleFavorite} disabled={loading !== null} className={`rounded-full px-3 py-2 text-xs ${favorite ? "bg-terracotta" : "bg-bg"}`}>
+      <button
+        onClick={toggleFavorite}
+        disabled={loading !== null}
+        className={`inline-flex items-center gap-1.5 rounded-full px-3 py-2 text-xs font-medium ${favorite ? "bg-orange-500 text-white" : "bg-stone-100 text-stone-700"}`}
+      >
+        <Heart size={12} />
         {loading === "favorite" ? "..." : favorite ? "В избранном" : "Избранное"}
       </button>
     </div>

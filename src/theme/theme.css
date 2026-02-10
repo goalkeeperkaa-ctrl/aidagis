@@ -18,8 +18,21 @@ body {
   margin: 0;
   padding: 0;
   font-family: Inter, system-ui, -apple-system, Segoe UI, sans-serif;
-  background: var(--aidagis-bg);
-  color: var(--aidagis-ivory);
+  background: #f8f6f3;
+  color: #1c2b28;
+}
+
+body {
+  min-height: 100vh;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
 }
 
 .ethnic-strip {
